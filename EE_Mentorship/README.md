@@ -1,6 +1,6 @@
 # 📁 EE Mentorship — Danh Mục Phân Loại 10 Thư Mục Chuyên Ngành
 
-Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 264`, **272 bài học & 68 chuyên đề**): xem [MISSING_LESSONS_ROADMAP.md](MISSING_LESSONS_ROADMAP.md).
+Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 269`, **277 bài học & 69 chuyên đề**): xem [MISSING_LESSONS_ROADMAP.md](MISSING_LESSONS_ROADMAP.md).
 
 | Thư mục | Phạm vi Kỹ thuật (Engineering Domain) | Các phân hệ tiêu biểu (Prefixes) | Số file |
 | :--- | :--- | :--- | :---: |
@@ -11,7 +11,7 @@ Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 264`, **272 bài
 | [`05_RF_Wireless_Radar_and_Satellite_Comms/`](05_RF_Wireless_Radar_and_Satellite_Comms/) | Viễn thông vô tuyến SDR/Smith/TDR/SAR, RF PA CFR/DPD/Envelope Tracking, UWB IEEE 802.15.4z, GNSS L1/L5 & RTK Centimet, Radar & Satcom | `rf_*`, `rfpa_*`, `uwb_*`, `gnss_*`, `radar_*`, `track_*`, `satcom_*` | 36 |
 | [`06_Optical_Photonics_LiDAR_and_Camera_ISP/`](06_Optical_Photonics_LiDAR_and_Camera_ISP/) | Silicon Photonics MZM/MRR/CPO, Quang không gian Starlink FSO, LiDAR OPA/FMCW/SPAD, Cảm biến CMOS 4T-PPD & ISP 5-Line, MIPI CSI-2 | `siph_*`, `fso_*`, `optics_*`, `lidar_*`, `isp_*`, `mipi_*` | 28 |
 | [`07_Mixed_Signal_Audio_and_Precision_Actuators/`](07_Mixed_Signal_Audio_and_Precision_Actuators/) | Pt100/RTD 3-wire & tự nung, Strain Gauge/Load Cell, ADC ratiometric & hiệu chuẩn nhiệt, ADC/DAC Tín hiệu hỗn hợp, Cảm ứng điện dung PCAP I/Q & Water Rejection, Âm thanh I2S/PDM-CIC/Beamforming, DSP FIR/FFT/ANC, EMC, Haptics LRA Back-EMF & OIS VCM | `rtd_*`, `strain_*`, `mixed_*`, `touch_*`, `audio_*`, `dsp_*`, `emc_*`, `haptic_*` | 36 |
-| [`08_Robotics_Autonomous_Driving_and_Control/`](08_Robotics_Autonomous_Driving_and_Control/) | Điều khiển lực tiếp xúc/BE admittance, Robot Ackermann/Admittance/DOB, Encoder A/B/Z & Sin/Cos, BiSS-C SCD CRC-6, EtherCAT DC, MPC Starship/FSD, Sensor Fusion, Mapping, ISO 26262 ASIL-D, CAN-FD & TSN | `contact_*`, `robotics_*`, `encoder_*`, `ethercat_*`, `mpc_*`, `fusion_*`, `grid_*`, `safety_*`, `can_*`, `tsn_*` | 54 |
+| [`08_Robotics_Autonomous_Driving_and_Control/`](08_Robotics_Autonomous_Driving_and_Control/) | Sample delay/actuator lag/mất dữ liệu, Điều khiển lực tiếp xúc/BE admittance, Robot Ackermann/Admittance/DOB, Encoder A/B/Z & Sin/Cos, BiSS-C SCD CRC-6, EtherCAT DC, MPC Starship/FSD, Sensor Fusion, Mapping, ISO 26262 ASIL-D, CAN-FD & TSN | `latency_*`, `contact_*`, `robotics_*`, `encoder_*`, `ethercat_*`, `mpc_*`, `fusion_*`, `grid_*`, `safety_*`, `can_*`, `tsn_*` | 59 |
 | [`09_Aerospace_Spacecraft_and_Avionics/`](09_Aerospace_Spacecraft_and_Avionics/) | Điều khiển tư thế vệ tinh CubeSat ADCS, Định vị quán tính 6-DOF INS/ES-EKF, MIL-STD-1553B & ARINC 429, SpaceWire/SpaceFibre, HIL | `adcs_*`, `ins_*`, `avionics_*`, `spacewire_*`, `spacefibre_*`, `hil_*` | 20 |
 | [`10_Hardware_Security_PQC_and_Fault_Tolerance/`](10_Hardware_Security_PQC_and_Fault_Tolerance/) | Mật mã hậu lượng tử PQC FIPS 203 ML-KEM/NTT/DPA, Bảo mật AES-GCM/ECDSA/SHA3 & Máy tính bay chống bức xạ TMR Byzantine | `pqc_*`, `crypto_*`, `tmr_*` | 16 |
 | [`drone_system/`](drone_system/) | Gói phần mềm điều khiển Drone hoàn chỉnh (Module F & Kiem thu Pytest) | `engine.py`, `protocol.py`, `flight_controller_capstone.py` | 7 |
@@ -172,3 +172,20 @@ python -m unittest discover -s tests -v
 ```
 
 [Bộ kiểm thử BY](../tests/test_contact_by.py) bổ sung **29 tests**, tổng **210 tests BQ–BY**. Actuator vận tốc lý tưởng, chưa có motor inertia/servo lag, 6D hybrid projection hay STO. Energy identity chỉ áp dụng virtual BE trước clamp, không là chứng nhận passivity của toàn robot. Nguồn: [Modern Robotics force control](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-5-force-control/), [ROS 2 admittance](https://control.ros.org/rolling/doc/ros2_controllers/admittance_controller/doc/userdoc.html).
+
+## Chuyên đề BZ — Vòng lực có trễ, jitter & mất gói (29/11/2026)
+
+**4 bài nền tảng + 1 capstone**, bổ sung transport delay và actuator lag cho mô hình tiếp xúc BY:
+
+1. [Bài 265 — Kênh timestamp/delay](08_Robotics_Autonomous_Driving_and_Control/latency_edge_timestamp_channel.py): hàng đợi heap có capacity, coalescing, reorder và giữ nguyên thời điểm acquisition.
+2. [Bài 266 — Actuator velocity lag](08_Robotics_Autonomous_Driving_and_Control/latency_edge_velocity_lag.py): nghiệm ZOH chính xác của vận tốc và vị trí, cùng quãng đường còn đi sau lệnh zero.
+3. [Bài 267 — Lọc mẫu lực mới](08_Robotics_Autonomous_Driving_and_Control/latency_edge_force_sample_filter.py): LPF dùng khoảng acquisition không đều, giữ mẫu ZOH và theo dõi tuổi mẫu.
+4. [Bài 268 — Slew/stop policy](08_Robotics_Autonomous_Driving_and_Control/latency_edge_loss_stop_policy.py): timeout acquisition chốt, giảm command có giới hạn tốc độ và phân biệt ngừng regulation với actuator đã dừng.
+5. [Bài 269 — Delayed-force capstone](08_Robotics_Autonomous_Driving_and_Control/latency_edge_delayed_force_capstone.py): so gain trên cùng delay/jitter/lag và thử mất packet kèm stop-tail.
+
+```bash
+python EE_Mentorship/08_Robotics_Autonomous_Driving_and_Control/latency_edge_delayed_force_capstone.py
+python -m unittest discover -s tests -v
+```
+
+[Bộ kiểm thử BZ](../tests/test_latency_bz.py) bổ sung **19 tests**, tổng **229 tests BQ–BZ**. Kênh và dropout là kịch bản deterministic; actuator là surrogate vận tốc, không motor torque/force balance. Command ramp không phải STO và vẫn có dịch chuyển sau fault. Nguồn: [MathWorks delay systems](https://www.mathworks.com/help/control/ug/analyzing-control-systems-with-delays.html), [MathWorks ZOH](https://www.mathworks.com/help/control/ug/continuous-discrete-conversion-methods.html).
