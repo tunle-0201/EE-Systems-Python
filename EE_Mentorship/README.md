@@ -1,6 +1,6 @@
 # 📁 EE Mentorship — Danh Mục Phân Loại 10 Thư Mục Chuyên Ngành
 
-Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 269`, **277 bài học & 69 chuyên đề**): xem [MISSING_LESSONS_ROADMAP.md](MISSING_LESSONS_ROADMAP.md).
+Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 273`, **281 bài học & 70 chuyên đề**): xem [MISSING_LESSONS_ROADMAP.md](MISSING_LESSONS_ROADMAP.md).
 
 | Thư mục | Phạm vi Kỹ thuật (Engineering Domain) | Các phân hệ tiêu biểu (Prefixes) | Số file |
 | :--- | :--- | :--- | :---: |
@@ -11,7 +11,7 @@ Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 269`, **277 bài
 | [`05_RF_Wireless_Radar_and_Satellite_Comms/`](05_RF_Wireless_Radar_and_Satellite_Comms/) | Viễn thông vô tuyến SDR/Smith/TDR/SAR, RF PA CFR/DPD/Envelope Tracking, UWB IEEE 802.15.4z, GNSS L1/L5 & RTK Centimet, Radar & Satcom | `rf_*`, `rfpa_*`, `uwb_*`, `gnss_*`, `radar_*`, `track_*`, `satcom_*` | 36 |
 | [`06_Optical_Photonics_LiDAR_and_Camera_ISP/`](06_Optical_Photonics_LiDAR_and_Camera_ISP/) | Silicon Photonics MZM/MRR/CPO, Quang không gian Starlink FSO, LiDAR OPA/FMCW/SPAD, Cảm biến CMOS 4T-PPD & ISP 5-Line, MIPI CSI-2 | `siph_*`, `fso_*`, `optics_*`, `lidar_*`, `isp_*`, `mipi_*` | 28 |
 | [`07_Mixed_Signal_Audio_and_Precision_Actuators/`](07_Mixed_Signal_Audio_and_Precision_Actuators/) | Pt100/RTD 3-wire & tự nung, Strain Gauge/Load Cell, ADC ratiometric & hiệu chuẩn nhiệt, ADC/DAC Tín hiệu hỗn hợp, Cảm ứng điện dung PCAP I/Q & Water Rejection, Âm thanh I2S/PDM-CIC/Beamforming, DSP FIR/FFT/ANC, EMC, Haptics LRA Back-EMF & OIS VCM | `rtd_*`, `strain_*`, `mixed_*`, `touch_*`, `audio_*`, `dsp_*`, `emc_*`, `haptic_*` | 36 |
-| [`08_Robotics_Autonomous_Driving_and_Control/`](08_Robotics_Autonomous_Driving_and_Control/) | Sample delay/actuator lag/mất dữ liệu, Điều khiển lực tiếp xúc/BE admittance, Robot Ackermann/Admittance/DOB, Encoder A/B/Z & Sin/Cos, BiSS-C SCD CRC-6, EtherCAT DC, MPC Starship/FSD, Sensor Fusion, Mapping, ISO 26262 ASIL-D, CAN-FD & TSN | `latency_*`, `contact_*`, `robotics_*`, `encoder_*`, `ethercat_*`, `mpc_*`, `fusion_*`, `grid_*`, `safety_*`, `can_*`, `tsn_*` | 59 |
+| [`08_Robotics_Autonomous_Driving_and_Control/`](08_Robotics_Autonomous_Driving_and_Control/) | Nhận dạng actuator PRBS/ARX, Sample delay/actuator lag/mất dữ liệu, Điều khiển lực tiếp xúc/BE admittance, Robot Ackermann/Admittance/DOB, Encoder A/B/Z & Sin/Cos, BiSS-C SCD CRC-6, EtherCAT DC, MPC Starship/FSD, Sensor Fusion, Mapping, ISO 26262 ASIL-D, CAN-FD & TSN | `ident_*`, `latency_*`, `contact_*`, `robotics_*`, `encoder_*`, `ethercat_*`, `mpc_*`, `fusion_*`, `grid_*`, `safety_*`, `can_*`, `tsn_*` | 63 |
 | [`09_Aerospace_Spacecraft_and_Avionics/`](09_Aerospace_Spacecraft_and_Avionics/) | Điều khiển tư thế vệ tinh CubeSat ADCS, Định vị quán tính 6-DOF INS/ES-EKF, MIL-STD-1553B & ARINC 429, SpaceWire/SpaceFibre, HIL | `adcs_*`, `ins_*`, `avionics_*`, `spacewire_*`, `spacefibre_*`, `hil_*` | 20 |
 | [`10_Hardware_Security_PQC_and_Fault_Tolerance/`](10_Hardware_Security_PQC_and_Fault_Tolerance/) | Mật mã hậu lượng tử PQC FIPS 203 ML-KEM/NTT/DPA, Bảo mật AES-GCM/ECDSA/SHA3 & Máy tính bay chống bức xạ TMR Byzantine | `pqc_*`, `crypto_*`, `tmr_*` | 16 |
 | [`drone_system/`](drone_system/) | Gói phần mềm điều khiển Drone hoàn chỉnh (Module F & Kiem thu Pytest) | `engine.py`, `protocol.py`, `flight_controller_capstone.py` | 7 |
@@ -189,3 +189,19 @@ python -m unittest discover -s tests -v
 ```
 
 [Bộ kiểm thử BZ](../tests/test_latency_bz.py) bổ sung **19 tests**, tổng **229 tests BQ–BZ**. Kênh và dropout là kịch bản deterministic; actuator là surrogate vận tốc, không motor torque/force balance. Command ramp không phải STO và vẫn có dịch chuyển sau fault. Nguồn: [MathWorks delay systems](https://www.mathworks.com/help/control/ug/analyzing-control-systems-with-delays.html), [MathWorks ZOH](https://www.mathworks.com/help/control/ug/continuous-discrete-conversion-methods.html).
+
+## Chuyên đề CA — Nhận dạng actuator từ PRBS & ARX (30/11/2026)
+
+**3 bài nền tảng + 1 capstone**, chuyển từ dùng tham số giả định sang fit và kiểm chứng mô hình trên dữ liệu mô phỏng:
+
+1. [Bài 270 — PRBS excitation](08_Robotics_Autonomous_Driving_and_Control/ident_edge_prbs_excitation.py): LFSR 7-bit, chu kỳ 127 bit, sample hold và biên độ có giới hạn; chỉ tạo waveform offline.
+2. [Bài 271 — ARX least squares](08_Robotics_Autonomous_Driving_and_Control/ident_edge_arx_least_squares.py): hệ 3 tham số a/b/c, scaling, pivoting, kiểm tra rank và đổi pole sang tau/gain/offset.
+3. [Bài 272 — Chọn delay bằng validation](08_Robotics_Autonomous_Driving_and_Control/ident_edge_delay_model_selection.py): fit riêng trên training, free-run validation và giữ test ngoài quá trình chọn model.
+4. [Bài 273 — Actuator identification capstone](08_Robotics_Autonomous_Driving_and_Control/ident_edge_actuator_identification_capstone.py): plant lag BZ có gain/delay/bias/noise, train/validation PRBS và test với tổng sine chưa dùng để fit/chọn delay.
+
+```bash
+python EE_Mentorship/08_Robotics_Autonomous_Driving_and_Control/ident_edge_actuator_identification_capstone.py
+python -m unittest discover -s tests -v
+```
+
+[Bộ kiểm thử CA](../tests/test_ident_ca.py) bổ sung **15 tests**, tổng **244 tests BQ–CA**. Đây là software verification trên plant cùng model family, chưa phải nhận dạng hardware. Chưa có variable/fractional delay, closed-loop identification, colored noise hay confidence bounds; không tự áp dụng model/gain vào thiết bị. Nguồn: [MathWorks ARX](https://www.mathworks.com/help/ident/ref/arx.html), [Model order/delay selection](https://www.mathworks.com/help/ident/ug/preliminary-step-estimating-model-orders-and-input-delays.html).
