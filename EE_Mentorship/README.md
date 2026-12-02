@@ -1,6 +1,6 @@
 # 📁 EE Mentorship — Danh Mục Phân Loại 10 Thư Mục Chuyên Ngành
 
-Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 277`, **285 bài học & 71 chuyên đề**): xem [MISSING_LESSONS_ROADMAP.md](MISSING_LESSONS_ROADMAP.md).
+Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 281`, **289 bài học & 72 chuyên đề**): xem [MISSING_LESSONS_ROADMAP.md](MISSING_LESSONS_ROADMAP.md).
 
 | Thư mục | Phạm vi Kỹ thuật (Engineering Domain) | Các phân hệ tiêu biểu (Prefixes) | Số file |
 | :--- | :--- | :--- | :---: |
@@ -11,7 +11,7 @@ Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 277`, **285 bài
 | [`05_RF_Wireless_Radar_and_Satellite_Comms/`](05_RF_Wireless_Radar_and_Satellite_Comms/) | Viễn thông vô tuyến SDR/Smith/TDR/SAR, RF PA CFR/DPD/Envelope Tracking, UWB IEEE 802.15.4z, GNSS L1/L5 & RTK Centimet, Radar & Satcom | `rf_*`, `rfpa_*`, `uwb_*`, `gnss_*`, `radar_*`, `track_*`, `satcom_*` | 36 |
 | [`06_Optical_Photonics_LiDAR_and_Camera_ISP/`](06_Optical_Photonics_LiDAR_and_Camera_ISP/) | Silicon Photonics MZM/MRR/CPO, Quang không gian Starlink FSO, LiDAR OPA/FMCW/SPAD, Cảm biến CMOS 4T-PPD & ISP 5-Line, MIPI CSI-2 | `siph_*`, `fso_*`, `optics_*`, `lidar_*`, `isp_*`, `mipi_*` | 28 |
 | [`07_Mixed_Signal_Audio_and_Precision_Actuators/`](07_Mixed_Signal_Audio_and_Precision_Actuators/) | Pt100/RTD 3-wire & tự nung, Strain Gauge/Load Cell, ADC ratiometric & hiệu chuẩn nhiệt, ADC/DAC Tín hiệu hỗn hợp, Cảm ứng điện dung PCAP I/Q & Water Rejection, Âm thanh I2S/PDM-CIC/Beamforming, DSP FIR/FFT/ANC, EMC, Haptics LRA Back-EMF & OIS VCM | `rtd_*`, `strain_*`, `mixed_*`, `touch_*`, `audio_*`, `dsp_*`, `emc_*`, `haptic_*` | 36 |
-| [`08_Robotics_Autonomous_Driving_and_Control/`](08_Robotics_Autonomous_Driving_and_Control/) | Online RLS/excitation/CUSUM, Nhận dạng actuator PRBS/ARX, Sample delay/actuator lag/mất dữ liệu, Điều khiển lực tiếp xúc/BE admittance, Robot Ackermann/Admittance/DOB, Encoder A/B/Z & Sin/Cos, BiSS-C SCD CRC-6, EtherCAT DC, MPC Starship/FSD, Sensor Fusion, Mapping, ISO 26262 ASIL-D, CAN-FD & TSN | `online_*`, `ident_*`, `latency_*`, `contact_*`, `robotics_*`, `encoder_*`, `ethercat_*`, `mpc_*`, `fusion_*`, `grid_*`, `safety_*`, `can_*`, `tsn_*` | 67 |
+| [`08_Robotics_Autonomous_Driving_and_Control/`](08_Robotics_Autonomous_Driving_and_Control/) | Discrete PI/Schur screening, Online RLS/excitation/CUSUM, Nhận dạng actuator PRBS/ARX, Sample delay/actuator lag/mất dữ liệu, Điều khiển lực tiếp xúc/BE admittance, Robot Ackermann/Admittance/DOB, Encoder A/B/Z & Sin/Cos, BiSS-C SCD CRC-6, EtherCAT DC, MPC Starship/FSD, Sensor Fusion, Mapping, ISO 26262 ASIL-D, CAN-FD & TSN | `loop_*`, `online_*`, `ident_*`, `latency_*`, `contact_*`, `robotics_*`, `encoder_*`, `ethercat_*`, `mpc_*`, `fusion_*`, `grid_*`, `safety_*`, `can_*`, `tsn_*` | 71 |
 | [`09_Aerospace_Spacecraft_and_Avionics/`](09_Aerospace_Spacecraft_and_Avionics/) | Điều khiển tư thế vệ tinh CubeSat ADCS, Định vị quán tính 6-DOF INS/ES-EKF, MIL-STD-1553B & ARINC 429, SpaceWire/SpaceFibre, HIL | `adcs_*`, `ins_*`, `avionics_*`, `spacewire_*`, `spacefibre_*`, `hil_*` | 20 |
 | [`10_Hardware_Security_PQC_and_Fault_Tolerance/`](10_Hardware_Security_PQC_and_Fault_Tolerance/) | Mật mã hậu lượng tử PQC FIPS 203 ML-KEM/NTT/DPA, Bảo mật AES-GCM/ECDSA/SHA3 & Máy tính bay chống bức xạ TMR Byzantine | `pqc_*`, `crypto_*`, `tmr_*` | 16 |
 | [`drone_system/`](drone_system/) | Gói phần mềm điều khiển Drone hoàn chỉnh (Module F & Kiem thu Pytest) | `engine.py`, `protocol.py`, `flight_controller_capstone.py` | 7 |
@@ -223,3 +223,21 @@ python -m unittest discover -s tests -v
 Demo: alarm đầu tại transition **3500**, RLS có forgetting cho gain **0.649325**, tau **34.997112 ms**. Held-out free-run RMS baseline/lambda=1/lambda=0.995: **0.00089400 / 0.00036680 / 0.00000333 m/s**. [Bộ kiểm thử CB](../tests/test_online_cb.py) bổ sung **18 tests**, tổng **262 tests BQ–CB**; đối chiếu nghiệm weighted batch, rank/condition, publication bounds, CUSUM hai dấu và holdout isolation.
 
 Đây là software verification cùng model family, delay cố định đã biết; chưa đo hardware hay adaptive closed-loop control. Condition gate chỉ chẩn đoán cửa sổ hiện tại; CUSUM chưa được hiệu chuẩn xác suất false alarm. Nguồn: [MathWorks online estimation](https://www.mathworks.com/help/ident/ug/algorithms-for-online-estimation.html), [NIST CUSUM](https://itl.nist.gov/div898/software/dataplot/refman1/auxillar/cusum.htm).
+
+## Chuyên đề CC — Vòng PI rời rạc & kiểm tra ổn định từ mô hình nhận dạng (02/12/2026)
+
+**3 bài nền tảng + 1 capstone**, dùng hai frozen models của CB để phân tích và chọn gain offline:
+
+1. [Bài 278 — Discrete frequency response](08_Robotics_Autonomous_Driving_and_Control/loop_edge_discrete_frequency_response.py): chuyển ARX sang G(z), giữ đúng transport delay và một sample do convention y[k+1]; đánh giá trên unit circle.
+2. [Bài 279 — Backward Euler PI](08_Robotics_Autonomous_Driving_and_Control/loop_edge_backward_euler_pi.py): tích phân error hiện tại trước output, saturation và conditional anti-windup; phân biệt linear C(z) với controller có clamp.
+3. [Bài 280 — Schur stability](08_Robotics_Autonomous_Driving_and_Control/loop_edge_schur_stability.py): dựng characteristic polynomial đúng timing, Schur recursion và trạng thái boundary khi gần tolerance.
+4. [Bài 281 — PI screening capstone](08_Robotics_Autonomous_Driving_and_Control/loop_edge_pi_screening_capstone.py): 54 tổ hợp gain/tau/delay từ hai model CB; loại gain không ổn định, xếp hạng bằng worst-case IAE trên step nhỏ.
+
+```bash
+python EE_Mentorship/08_Robotics_Autonomous_Driving_and_Control/loop_edge_pi_screening_capstone.py
+python -m unittest discover -s tests -v
+```
+
+Demo chọn **kp=1, ki=50/s**, stable **54/54** trường hợp, worst IAE **5.31174463e-7 m**, worst peak/reference **1.162267**. Candidate kp=10, ki=200/s chỉ stable **8/54** nên bị loại. [Bộ kiểm thử CC](../tests/test_loop_cc.py) bổ sung **19 tests**, tổng **281 tests BQ–CC**: sine demodulation, PI timing/anti-windup, known-root Schur fixtures, polynomial recurrence và grid screening.
+
+Kết quả chỉ áp dụng finite grid của frozen linear models và step không saturation. Chưa chứng minh continuum uncertainty, switching/adaptive stability hay hardware behavior; không tự áp dụng gains vào thiết bị. Nguồn: [MathWorks frequency response](https://www.mathworks.com/help/ident/ref/dynamicsystem.freqresp.html), [Discrete PI](https://www.mathworks.com/help/control/ug/discrete-time-proportional-integral-derivative-pid-controller.html), [Schur-Cohn test](https://www.mathworks.com/help/dsp/ref/polynomialstabilitytest.html), [Rusu & Astola, Appendix A](https://www.eurasip.org/Proceedings/Eusipco/Eusipco2004/defevent/papers/cr1425.pdf).
