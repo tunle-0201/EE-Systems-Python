@@ -1,6 +1,6 @@
 # 📁 EE Mentorship — Danh Mục Phân Loại 10 Thư Mục Chuyên Ngành
 
-Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 281`, **289 bài học & 72 chuyên đề**): xem [MISSING_LESSONS_ROADMAP.md](MISSING_LESSONS_ROADMAP.md).
+Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 285`, **293 bài học & 73 chuyên đề**): xem [MISSING_LESSONS_ROADMAP.md](MISSING_LESSONS_ROADMAP.md).
 
 | Thư mục | Phạm vi Kỹ thuật (Engineering Domain) | Các phân hệ tiêu biểu (Prefixes) | Số file |
 | :--- | :--- | :--- | :---: |
@@ -11,7 +11,7 @@ Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 281`, **289 bài
 | [`05_RF_Wireless_Radar_and_Satellite_Comms/`](05_RF_Wireless_Radar_and_Satellite_Comms/) | Viễn thông vô tuyến SDR/Smith/TDR/SAR, RF PA CFR/DPD/Envelope Tracking, UWB IEEE 802.15.4z, GNSS L1/L5 & RTK Centimet, Radar & Satcom | `rf_*`, `rfpa_*`, `uwb_*`, `gnss_*`, `radar_*`, `track_*`, `satcom_*` | 36 |
 | [`06_Optical_Photonics_LiDAR_and_Camera_ISP/`](06_Optical_Photonics_LiDAR_and_Camera_ISP/) | Silicon Photonics MZM/MRR/CPO, Quang không gian Starlink FSO, LiDAR OPA/FMCW/SPAD, Cảm biến CMOS 4T-PPD & ISP 5-Line, MIPI CSI-2 | `siph_*`, `fso_*`, `optics_*`, `lidar_*`, `isp_*`, `mipi_*` | 28 |
 | [`07_Mixed_Signal_Audio_and_Precision_Actuators/`](07_Mixed_Signal_Audio_and_Precision_Actuators/) | Pt100/RTD 3-wire & tự nung, Strain Gauge/Load Cell, ADC ratiometric & hiệu chuẩn nhiệt, ADC/DAC Tín hiệu hỗn hợp, Cảm ứng điện dung PCAP I/Q & Water Rejection, Âm thanh I2S/PDM-CIC/Beamforming, DSP FIR/FFT/ANC, EMC, Haptics LRA Back-EMF & OIS VCM | `rtd_*`, `strain_*`, `mixed_*`, `touch_*`, `audio_*`, `dsp_*`, `emc_*`, `haptic_*` | 36 |
-| [`08_Robotics_Autonomous_Driving_and_Control/`](08_Robotics_Autonomous_Driving_and_Control/) | Discrete PI/Schur screening, Online RLS/excitation/CUSUM, Nhận dạng actuator PRBS/ARX, Sample delay/actuator lag/mất dữ liệu, Điều khiển lực tiếp xúc/BE admittance, Robot Ackermann/Admittance/DOB, Encoder A/B/Z & Sin/Cos, BiSS-C SCD CRC-6, EtherCAT DC, MPC Starship/FSD, Sensor Fusion, Mapping, ISO 26262 ASIL-D, CAN-FD & TSN | `loop_*`, `online_*`, `ident_*`, `latency_*`, `contact_*`, `robotics_*`, `encoder_*`, `ethercat_*`, `mpc_*`, `fusion_*`, `grid_*`, `safety_*`, `can_*`, `tsn_*` | 71 |
+| [`08_Robotics_Autonomous_Driving_and_Control/`](08_Robotics_Autonomous_Driving_and_Control/) | Fixed-point PI/ADC quantization, Discrete PI/Schur screening, Online RLS/excitation/CUSUM, Nhận dạng actuator PRBS/ARX, Sample delay/actuator lag/mất dữ liệu, Điều khiển lực tiếp xúc/BE admittance, Robot Ackermann/Admittance/DOB, Encoder A/B/Z & Sin/Cos, BiSS-C SCD CRC-6, EtherCAT DC, MPC Starship/FSD, Sensor Fusion, Mapping, ISO 26262 ASIL-D, CAN-FD & TSN | `fixed_*`, `loop_*`, `online_*`, `ident_*`, `latency_*`, `contact_*`, `robotics_*`, `encoder_*`, `ethercat_*`, `mpc_*`, `fusion_*`, `grid_*`, `safety_*`, `can_*`, `tsn_*` | 75 |
 | [`09_Aerospace_Spacecraft_and_Avionics/`](09_Aerospace_Spacecraft_and_Avionics/) | Điều khiển tư thế vệ tinh CubeSat ADCS, Định vị quán tính 6-DOF INS/ES-EKF, MIL-STD-1553B & ARINC 429, SpaceWire/SpaceFibre, HIL | `adcs_*`, `ins_*`, `avionics_*`, `spacewire_*`, `spacefibre_*`, `hil_*` | 20 |
 | [`10_Hardware_Security_PQC_and_Fault_Tolerance/`](10_Hardware_Security_PQC_and_Fault_Tolerance/) | Mật mã hậu lượng tử PQC FIPS 203 ML-KEM/NTT/DPA, Bảo mật AES-GCM/ECDSA/SHA3 & Máy tính bay chống bức xạ TMR Byzantine | `pqc_*`, `crypto_*`, `tmr_*` | 16 |
 | [`drone_system/`](drone_system/) | Gói phần mềm điều khiển Drone hoàn chỉnh (Module F & Kiem thu Pytest) | `engine.py`, `protocol.py`, `flight_controller_capstone.py` | 7 |
@@ -241,3 +241,21 @@ python -m unittest discover -s tests -v
 Demo chọn **kp=1, ki=50/s**, stable **54/54** trường hợp, worst IAE **5.31174463e-7 m**, worst peak/reference **1.162267**. Candidate kp=10, ki=200/s chỉ stable **8/54** nên bị loại. [Bộ kiểm thử CC](../tests/test_loop_cc.py) bổ sung **19 tests**, tổng **281 tests BQ–CC**: sine demodulation, PI timing/anti-windup, known-root Schur fixtures, polynomial recurrence và grid screening.
 
 Kết quả chỉ áp dụng finite grid của frozen linear models và step không saturation. Chưa chứng minh continuum uncertainty, switching/adaptive stability hay hardware behavior; không tự áp dụng gains vào thiết bị. Nguồn: [MathWorks frequency response](https://www.mathworks.com/help/ident/ref/dynamicsystem.freqresp.html), [Discrete PI](https://www.mathworks.com/help/control/ug/discrete-time-proportional-integral-derivative-pid-controller.html), [Schur-Cohn test](https://www.mathworks.com/help/dsp/ref/polynomialstabilitytest.html), [Rusu & Astola, Appendix A](https://www.eurasip.org/Proceedings/Eusipco/Eusipco2004/defevent/papers/cr1425.pdf).
+
+## Chuyên đề CD — PI fixed-point & lượng tử hóa ADC (03/12/2026)
+
+**3 bài nền tảng + 1 capstone**, đưa PI của CC sang số học integer với giới hạn word rõ ràng:
+
+1. [Bài 282 — Signed Q arithmetic](08_Robotics_Autonomous_Driving_and_Control/fixed_edge_signed_q_arithmetic.py): word/fraction bits, rounding ties away from zero, checked overflow, saturation và bất đối xứng full-scale signed16.
+2. [Bài 283 — Wide-integral PI](08_Robotics_Autonomous_Driving_and_Control/fixed_edge_wide_integral_pi.py): signal (16,15), coefficient (16,12), integral signed32/F27 và intermediate signed64; giữ increment nhỏ hơn output LSB, conditional anti-windup trước output rounding.
+3. [Bài 284 — Bipolar ADC feedback](08_Robotics_Autonomous_Driving_and_Control/fixed_edge_bipolar_adc_feedback.py): ideal ADC 12-bit, zero-code calibration, clipping diagnostics và error subtraction signed32 trước clamp signed16.
+4. [Bài 285 — Quantized servo capstone](08_Robotics_Autonomous_Driving_and_Control/fixed_edge_quantized_servo_capstone.py): plant fit từ CA, PI kp=1/ki=50/s của CC, delay 7/12 ms; so float ideal, fixed ideal và fixed có ADC trên setpoint đảo chiều.
+
+```bash
+python EE_Mentorship/08_Robotics_Autonomous_Driving_and_Control/fixed_edge_quantized_servo_capstone.py
+python -m unittest discover -s tests -v
+```
+
+Demo: coefficient ki hiệu dụng **50.048828125/s**; giữ integral F27 giúp error một signal LSB tích lũy ra **5 output codes sau 100 ticks**. RMS trên true velocity ở cuối hai plateau: fixed ideal **1.52649e-7 m/s**, fixed ADC **2.22768e-6 / 1.20630e-6 m/s** tại delay 7/12 ms. Cả sáu runs không clip hoặc chạm command limit. [Bộ kiểm thử CD](../tests/test_fixed_cd.py) bổ sung **19 tests**, tổng **300 tests BQ–CD**.
+
+Đây là mô phỏng integer có kiểm tra word boundaries, chưa phải MCU benchmark hoặc bản port bit-exact CMSIS. ADC là model round-mid-tread đã khai báo; chưa noise, jitter, INL/DNL hay hardware supervision. Nguồn: [Arm CMSIS-DSP PID — overflow/saturation](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html), [Analog Devices — ADC quantization](https://wiki.analog.com/university/courses/electronics/text/chapter-20).
