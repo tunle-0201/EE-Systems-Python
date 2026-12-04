@@ -1,6 +1,6 @@
 # 📁 EE Mentorship — Danh Mục Phân Loại 10 Thư Mục Chuyên Ngành
 
-Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 285`, **293 bài học & 73 chuyên đề**): xem [MISSING_LESSONS_ROADMAP.md](MISSING_LESSONS_ROADMAP.md).
+Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 289`, **297 bài học & 74 chuyên đề**): xem [MISSING_LESSONS_ROADMAP.md](MISSING_LESSONS_ROADMAP.md).
 
 | Thư mục | Phạm vi Kỹ thuật (Engineering Domain) | Các phân hệ tiêu biểu (Prefixes) | Số file |
 | :--- | :--- | :--- | :---: |
@@ -11,7 +11,7 @@ Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 285`, **293 bài
 | [`05_RF_Wireless_Radar_and_Satellite_Comms/`](05_RF_Wireless_Radar_and_Satellite_Comms/) | Viễn thông vô tuyến SDR/Smith/TDR/SAR, RF PA CFR/DPD/Envelope Tracking, UWB IEEE 802.15.4z, GNSS L1/L5 & RTK Centimet, Radar & Satcom | `rf_*`, `rfpa_*`, `uwb_*`, `gnss_*`, `radar_*`, `track_*`, `satcom_*` | 36 |
 | [`06_Optical_Photonics_LiDAR_and_Camera_ISP/`](06_Optical_Photonics_LiDAR_and_Camera_ISP/) | Silicon Photonics MZM/MRR/CPO, Quang không gian Starlink FSO, LiDAR OPA/FMCW/SPAD, Cảm biến CMOS 4T-PPD & ISP 5-Line, MIPI CSI-2 | `siph_*`, `fso_*`, `optics_*`, `lidar_*`, `isp_*`, `mipi_*` | 28 |
 | [`07_Mixed_Signal_Audio_and_Precision_Actuators/`](07_Mixed_Signal_Audio_and_Precision_Actuators/) | Pt100/RTD 3-wire & tự nung, Strain Gauge/Load Cell, ADC ratiometric & hiệu chuẩn nhiệt, ADC/DAC Tín hiệu hỗn hợp, Cảm ứng điện dung PCAP I/Q & Water Rejection, Âm thanh I2S/PDM-CIC/Beamforming, DSP FIR/FFT/ANC, EMC, Haptics LRA Back-EMF & OIS VCM | `rtd_*`, `strain_*`, `mixed_*`, `touch_*`, `audio_*`, `dsp_*`, `emc_*`, `haptic_*` | 36 |
-| [`08_Robotics_Autonomous_Driving_and_Control/`](08_Robotics_Autonomous_Driving_and_Control/) | Fixed-point PI/ADC quantization, Discrete PI/Schur screening, Online RLS/excitation/CUSUM, Nhận dạng actuator PRBS/ARX, Sample delay/actuator lag/mất dữ liệu, Điều khiển lực tiếp xúc/BE admittance, Robot Ackermann/Admittance/DOB, Encoder A/B/Z & Sin/Cos, BiSS-C SCD CRC-6, EtherCAT DC, MPC Starship/FSD, Sensor Fusion, Mapping, ISO 26262 ASIL-D, CAN-FD & TSN | `fixed_*`, `loop_*`, `online_*`, `ident_*`, `latency_*`, `contact_*`, `robotics_*`, `encoder_*`, `ethercat_*`, `mpc_*`, `fusion_*`, `grid_*`, `safety_*`, `can_*`, `tsn_*` | 75 |
+| [`08_Robotics_Autonomous_Driving_and_Control/`](08_Robotics_Autonomous_Driving_and_Control/) | Timer wrap/deadline/command lease, Fixed-point PI/ADC quantization, Discrete PI/Schur screening, Online RLS/excitation/CUSUM, Nhận dạng actuator PRBS/ARX, Sample delay/actuator lag/mất dữ liệu, Điều khiển lực tiếp xúc/BE admittance, Robot Ackermann/Admittance/DOB, Encoder A/B/Z & Sin/Cos, BiSS-C SCD CRC-6, EtherCAT DC, MPC Starship/FSD, Sensor Fusion, Mapping, ISO 26262 ASIL-D, CAN-FD & TSN | `runtime_*`, `fixed_*`, `loop_*`, `online_*`, `ident_*`, `latency_*`, `contact_*`, `robotics_*`, `encoder_*`, `ethercat_*`, `mpc_*`, `fusion_*`, `grid_*`, `safety_*`, `can_*`, `tsn_*` | 79 |
 | [`09_Aerospace_Spacecraft_and_Avionics/`](09_Aerospace_Spacecraft_and_Avionics/) | Điều khiển tư thế vệ tinh CubeSat ADCS, Định vị quán tính 6-DOF INS/ES-EKF, MIL-STD-1553B & ARINC 429, SpaceWire/SpaceFibre, HIL | `adcs_*`, `ins_*`, `avionics_*`, `spacewire_*`, `spacefibre_*`, `hil_*` | 20 |
 | [`10_Hardware_Security_PQC_and_Fault_Tolerance/`](10_Hardware_Security_PQC_and_Fault_Tolerance/) | Mật mã hậu lượng tử PQC FIPS 203 ML-KEM/NTT/DPA, Bảo mật AES-GCM/ECDSA/SHA3 & Máy tính bay chống bức xạ TMR Byzantine | `pqc_*`, `crypto_*`, `tmr_*` | 16 |
 | [`drone_system/`](drone_system/) | Gói phần mềm điều khiển Drone hoàn chỉnh (Module F & Kiem thu Pytest) | `engine.py`, `protocol.py`, `flight_controller_capstone.py` | 7 |
@@ -259,3 +259,21 @@ python -m unittest discover -s tests -v
 Demo: coefficient ki hiệu dụng **50.048828125/s**; giữ integral F27 giúp error một signal LSB tích lũy ra **5 output codes sau 100 ticks**. RMS trên true velocity ở cuối hai plateau: fixed ideal **1.52649e-7 m/s**, fixed ADC **2.22768e-6 / 1.20630e-6 m/s** tại delay 7/12 ms. Cả sáu runs không clip hoặc chạm command limit. [Bộ kiểm thử CD](../tests/test_fixed_cd.py) bổ sung **19 tests**, tổng **300 tests BQ–CD**.
 
 Đây là mô phỏng integer có kiểm tra word boundaries, chưa phải MCU benchmark hoặc bản port bit-exact CMSIS. ADC là model round-mid-tread đã khai báo; chưa noise, jitter, INL/DNL hay hardware supervision. Nguồn: [Arm CMSIS-DSP PID — overflow/saturation](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html), [Analog Devices — ADC quantization](https://wiki.analog.com/university/courses/electronics/text/chapter-20).
+
+## Chuyên đề CE — Timer wrap, deadline & command lease (04/12/2026)
+
+**3 bài nền tảng + 1 capstone**, thêm mô hình thời gian thực thi cho vòng PI fixed-point CD:
+
+1. [Bài 286 — Wrapping microsecond timer](08_Robotics_Autonomous_Driving_and_Control/runtime_edge_wrapping_microsecond_timer.py): uint32 modular arithmetic, elapsed và ordering theo half-range contract.
+2. [Bài 287 — Periodic release/deadline gate](08_Robotics_Autonomous_Driving_and_Control/runtime_edge_periodic_deadline_gate.py): giữ phase lịch release, skip backlog, đo response/slack và loại completion tại hoặc sau deadline.
+3. [Bài 288 — Command lease](08_Robotics_Autonomous_Driving_and_Control/runtime_edge_command_lease.py): refresh bằng kết quả mới/đúng hạn, chống replay, expiry chốt và không cho publish tại exact expiry xóa timeout.
+4. [Bài 289 — Deadline servo capstone](08_Robotics_Autonomous_Driving_and_Control/runtime_edge_deadline_servo_capstone.py): ADC sample ở task start, PI commit ở finish; chèn stall 10 ms và poll lease độc lập trong simulator.
+
+```bash
+python EE_Mentorship/08_Robotics_Autonomous_Driving_and_Control/runtime_edge_deadline_servo_capstone.py
+python -m unittest discover -s tests -v
+```
+
+Nominal: **300** commands được chấp nhận trong 300 ms, RMS true velocity **2.63652e-6 m/s**. Stall tại 100 ms: expiry **102.2 ms**, **1** deadline miss, **9** releases bị bỏ, **100** commands được chấp nhận; tích phân không đổi sau expiry. Stop-tail đến cuối mô phỏng **80.822966 µm**; kết quả giữ nguyên khi counter tràn. [Bộ kiểm thử CE](../tests/test_runtime_ce.py) bổ sung **20 tests**, tổng **320 tests BQ–CE**.
+
+Thời gian thực thi là input của kịch bản, chưa là WCET benchmark. Independent lease polling chỉ là giả định simulator; command zero khác MCU reset/IWDG/STO và actuator vẫn có delay/lag. Nguồn: [RFC 1982 serial arithmetic](https://www.rfc-editor.org/rfc/rfc1982.html), [FreeRTOS periodic delay](https://www.freertos.org/Documentation/02-Kernel/04-API-references/02-Task-control/03-xTaskDelayUntil), [STM32 independent watchdog](https://www.st.com/resource/en/product_training/STM32G4-WDG_TIMERS-Independent_Watchdog_IWDG.pdf).
