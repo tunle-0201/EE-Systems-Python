@@ -9,6 +9,9 @@ BUOC 1 - HOP CONG CU
   Output zero sau expiry; command transport delay 7 ms roi BZ exact lag
   tau=20 ms, gain=0.85. ADC/CD fixed PI, target +0.003 m/s.
   Chay clock start=0 va start=0xffff0000 de kiem tra wrap invariance.
+  Optional observer(now,command_code,true_velocity,expired) duoc goi moi
+  100 us TRUOC plant step, de CF capture coherent snapshot tai now.
+  Callback synchronous chi de mo phong/logging; overhead chua duoc model.
 
 BUOC 2 - BAI TOAN TU LAM
   Last publish truoc stall tai 99.2 ms: tu tinh expiry 102.2 ms. Du doan
@@ -54,10 +57,12 @@ class TimingRun:
     nominal_rms: float | None
 
 
-def run(stall=False,start=0):
+def run(stall=False,start=0,observer=None):
     if type(stall) is not bool:
         raise ValueError("stall must be boolean")
     uint32(start)
+    if observer is not None and not callable(observer):
+        raise ValueError("Observer must be callable or None")
     scheduler=PeriodicRelease(start)
     lease=CommandLease(start)
     adc=BipolarADC()
@@ -98,7 +103,10 @@ def run(stall=False,start=0):
                         raise ValueError("Unexpected nominal feedback clipping")
                     duration=10000 if stall and time_us==100000 else 200
                     pending=(time_us+duration,release.scheduled,error.code)
-        command=SIGNAL.decode(lease.poll(now))*0.01
+        command_code=lease.poll(now)
+        if observer is not None:
+            observer(now,command_code,plant.velocity,lease.fault is not None)
+        command=SIGNAL.decode(command_code)*0.01
         commands.append(command)
         delayed=commands[tick-70] if tick>=70 else 0.0
         plant.step(0.85*delayed,0.0001)
