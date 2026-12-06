@@ -1,6 +1,6 @@
 # 📁 EE Mentorship — Danh Mục Phân Loại 10 Thư Mục Chuyên Ngành
 
-Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 293`, **301 bài học & 75 chuyên đề**): xem [MISSING_LESSONS_ROADMAP.md](MISSING_LESSONS_ROADMAP.md).
+Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 297`, **305 bài học & 76 chuyên đề**): xem [MISSING_LESSONS_ROADMAP.md](MISSING_LESSONS_ROADMAP.md).
 
 | Thư mục | Phạm vi Kỹ thuật (Engineering Domain) | Các phân hệ tiêu biểu (Prefixes) | Số file |
 | :--- | :--- | :--- | :---: |
@@ -11,7 +11,7 @@ Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 293`, **301 bài
 | [`05_RF_Wireless_Radar_and_Satellite_Comms/`](05_RF_Wireless_Radar_and_Satellite_Comms/) | Viễn thông vô tuyến SDR/Smith/TDR/SAR, RF PA CFR/DPD/Envelope Tracking, UWB IEEE 802.15.4z, GNSS L1/L5 & RTK Centimet, Radar & Satcom | `rf_*`, `rfpa_*`, `uwb_*`, `gnss_*`, `radar_*`, `track_*`, `satcom_*` | 36 |
 | [`06_Optical_Photonics_LiDAR_and_Camera_ISP/`](06_Optical_Photonics_LiDAR_and_Camera_ISP/) | Silicon Photonics MZM/MRR/CPO, Quang không gian Starlink FSO, LiDAR OPA/FMCW/SPAD, Cảm biến CMOS 4T-PPD & ISP 5-Line, MIPI CSI-2 | `siph_*`, `fso_*`, `optics_*`, `lidar_*`, `isp_*`, `mipi_*` | 28 |
 | [`07_Mixed_Signal_Audio_and_Precision_Actuators/`](07_Mixed_Signal_Audio_and_Precision_Actuators/) | Pt100/RTD 3-wire & tự nung, Strain Gauge/Load Cell, ADC ratiometric & hiệu chuẩn nhiệt, ADC/DAC Tín hiệu hỗn hợp, Cảm ứng điện dung PCAP I/Q & Water Rejection, Âm thanh I2S/PDM-CIC/Beamforming, DSP FIR/FFT/ANC, EMC, Haptics LRA Back-EMF & OIS VCM | `rtd_*`, `strain_*`, `mixed_*`, `touch_*`, `audio_*`, `dsp_*`, `emc_*`, `haptic_*` | 36 |
-| [`08_Robotics_Autonomous_Driving_and_Control/`](08_Robotics_Autonomous_Driving_and_Control/) | CRC telemetry/stream/timeline, Timer wrap/deadline/command lease, Fixed-point PI/ADC quantization, Discrete PI/Schur screening, Online RLS/excitation/CUSUM, Nhận dạng actuator PRBS/ARX, Sample delay/actuator lag/mất dữ liệu, Điều khiển lực tiếp xúc/BE admittance, Robot Ackermann/Admittance/DOB, Encoder A/B/Z & Sin/Cos, BiSS-C SCD CRC-6, EtherCAT DC, MPC Starship/FSD, Sensor Fusion, Mapping, ISO 26262 ASIL-D, CAN-FD & TSN | `trace_*`, `runtime_*`, `fixed_*`, `loop_*`, `online_*`, `ident_*`, `latency_*`, `contact_*`, `robotics_*`, `encoder_*`, `ethercat_*`, `mpc_*`, `fusion_*`, `grid_*`, `safety_*`, `can_*`, `tsn_*` | 83 |
+| [`08_Robotics_Autonomous_Driving_and_Control/`](08_Robotics_Autonomous_Driving_and_Control/) | Bounded logger/UART backpressure/fault window, CRC telemetry/stream/timeline, Timer wrap/deadline/command lease, Fixed-point PI/ADC quantization, Discrete PI/Schur screening, Online RLS/excitation/CUSUM, Nhận dạng actuator PRBS/ARX, Sample delay/actuator lag/mất dữ liệu, Điều khiển lực tiếp xúc/BE admittance, Robot Ackermann/Admittance/DOB, Encoder A/B/Z & Sin/Cos, BiSS-C SCD CRC-6, EtherCAT DC, MPC Starship/FSD, Sensor Fusion, Mapping, ISO 26262 ASIL-D, CAN-FD & TSN | `log_*`, `trace_*`, `runtime_*`, `fixed_*`, `loop_*`, `online_*`, `ident_*`, `latency_*`, `contact_*`, `robotics_*`, `encoder_*`, `ethercat_*`, `mpc_*`, `fusion_*`, `grid_*`, `safety_*`, `can_*`, `tsn_*` | 87 |
 | [`09_Aerospace_Spacecraft_and_Avionics/`](09_Aerospace_Spacecraft_and_Avionics/) | Điều khiển tư thế vệ tinh CubeSat ADCS, Định vị quán tính 6-DOF INS/ES-EKF, MIL-STD-1553B & ARINC 429, SpaceWire/SpaceFibre, HIL | `adcs_*`, `ins_*`, `avionics_*`, `spacewire_*`, `spacefibre_*`, `hil_*` | 20 |
 | [`10_Hardware_Security_PQC_and_Fault_Tolerance/`](10_Hardware_Security_PQC_and_Fault_Tolerance/) | Mật mã hậu lượng tử PQC FIPS 203 ML-KEM/NTT/DPA, Bảo mật AES-GCM/ECDSA/SHA3 & Máy tính bay chống bức xạ TMR Byzantine | `pqc_*`, `crypto_*`, `tmr_*` | 16 |
 | [`drone_system/`](drone_system/) | Gói phần mềm điều khiển Drone hoàn chỉnh (Module F & Kiem thu Pytest) | `engine.py`, `protocol.py`, `flight_controller_capstone.py` | 7 |
@@ -295,3 +295,21 @@ python -m unittest discover -s tests -v
 Clean stream: **3000** records, **54000 bytes**, quan sát expiry tại **102.2 ms**. Damaged stream: **2995** records được chấp nhận, **5** missing, **1** duplicate, **2** rejected candidates; first observed expiry **102.3 ms**, trễ **100 us** do mất frame chuyển trạng thái. Không thấy command khác zero sau observed expiry. [Bộ kiểm thử CF](../tests/test_trace_cf.py) bổ sung **19 tests**, tổng **339 tests BQ–CF**; CRC đối chiếu stdlib, bit flips, fragmentation/resync, wrap và observer không đổi kết quả CE.
 
 Chỉ internal parser buffer có bound 18 bytes; capture/output lists vẫn dùng bộ nhớ theo số record. Log 10 kHz tương đương 180 kB/s, chưa hardware logger hoặc đo callback overhead. CRC không authentication; timeline yêu cầu một session và cadence cố định. Nguồn: [Python struct](https://docs.python.org/3.11/library/struct.html), [CRC-HQX polynomial](https://docs.python.org/3.11/library/binascii.html#binascii.crc_hqx), [RFC 1982](https://www.rfc-editor.org/rfc/rfc1982.html).
+
+## Chuyên đề CG — Bounded logger, UART backpressure & fault window (06/12/2026)
+
+**3 bài nền tảng + 1 capstone**, thay full-stream capture bằng pipeline logging có giới hạn bộ đệm:
+
+1. [Bài 294 — Bounded record queue](08_Robotics_Autonomous_Driving_and_Control/log_edge_bounded_record_queue.py): FIFO 16 complete frames, nonblocking drop-new, ownership copy và counters/high-water.
+2. [Bài 295 — UART bit budget](08_Robotics_Autonomous_Driving_and_Control/log_edge_uart_bit_budget.py): 8N1 cần 10 line bits/payload byte; giữ fractional bits, partial byte/frame và bỏ idle credit.
+3. [Bài 296 — Fault window recorder](08_Robotics_Autonomous_Driving_and_Control/log_edge_fault_window_recorder.py): last 8 accepted pre-fault records + trigger + next 8 records rồi freeze; cửa sổ tính theo record count.
+4. [Bài 297 — UART backpressure capstone](08_Robotics_Autonomous_Driving_and_Control/log_edge_uart_backpressure_capstone.py): CE producer 10 kHz, queue 16, UART 115200/2 Mbaud, CF receiver và bounded recorder; drain có deadline sau khi source dừng.
+
+```bash
+python EE_Mentorship/08_Robotics_Autonomous_Driving_and_Control/log_edge_uart_backpressure_capstone.py
+python -m unittest discover -s tests -v
+```
+
+Trong 3000 records: **115200 baud** nhận **208**, drop **2792**, queue high-water **16**; **2 Mbaud** nhận đủ **3000**, không drop, high-water **1**. First-expiry acquisition/arrival: slow **103.2/129.7 ms**, fast **102.2/102.3 ms**. Cùng 17-record window nhưng span **25/1.6 ms**. Producer drop count **2792** khác observed sequence gaps **2778** vì receiver không thấy suffix đã mất. [Bộ kiểm thử CG](../tests/test_log_cg.py) bổ sung **21 tests**, tổng **360 tests BQ–CG**.
+
+Servo physical result giữ nguyên giữa hai baud trong simulator. Callback cost chưa đưa vào WCET; chưa UART/DMA/thread thật. Pipeline buffers có bound, nhưng source CE vẫn giữ command history theo số tick. Nguồn: [FreeRTOS queue send](https://www.freertos.org/Documentation/02-Kernel/04-API-references/06-Queues/03-xQueueSend), [Microchip UART](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/ReferenceManuals/60001107H.pdf), [Python bounded deque](https://docs.python.org/3.11/library/collections.html#collections.deque).
