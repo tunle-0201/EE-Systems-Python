@@ -1,6 +1,6 @@
 # 📁 EE Mentorship — Danh Mục Phân Loại 10 Thư Mục Chuyên Ngành
 
-Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 297`, **305 bài học & 76 chuyên đề**): xem [MISSING_LESSONS_ROADMAP.md](MISSING_LESSONS_ROADMAP.md).
+Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 301`, **309 bài học & 77 chuyên đề**): xem [MISSING_LESSONS_ROADMAP.md](MISSING_LESSONS_ROADMAP.md).
 
 | Thư mục | Phạm vi Kỹ thuật (Engineering Domain) | Các phân hệ tiêu biểu (Prefixes) | Số file |
 | :--- | :--- | :--- | :---: |
@@ -11,7 +11,7 @@ Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 297`, **305 bài
 | [`05_RF_Wireless_Radar_and_Satellite_Comms/`](05_RF_Wireless_Radar_and_Satellite_Comms/) | Viễn thông vô tuyến SDR/Smith/TDR/SAR, RF PA CFR/DPD/Envelope Tracking, UWB IEEE 802.15.4z, GNSS L1/L5 & RTK Centimet, Radar & Satcom | `rf_*`, `rfpa_*`, `uwb_*`, `gnss_*`, `radar_*`, `track_*`, `satcom_*` | 36 |
 | [`06_Optical_Photonics_LiDAR_and_Camera_ISP/`](06_Optical_Photonics_LiDAR_and_Camera_ISP/) | Silicon Photonics MZM/MRR/CPO, Quang không gian Starlink FSO, LiDAR OPA/FMCW/SPAD, Cảm biến CMOS 4T-PPD & ISP 5-Line, MIPI CSI-2 | `siph_*`, `fso_*`, `optics_*`, `lidar_*`, `isp_*`, `mipi_*` | 28 |
 | [`07_Mixed_Signal_Audio_and_Precision_Actuators/`](07_Mixed_Signal_Audio_and_Precision_Actuators/) | Pt100/RTD 3-wire & tự nung, Strain Gauge/Load Cell, ADC ratiometric & hiệu chuẩn nhiệt, ADC/DAC Tín hiệu hỗn hợp, Cảm ứng điện dung PCAP I/Q & Water Rejection, Âm thanh I2S/PDM-CIC/Beamforming, DSP FIR/FFT/ANC, EMC, Haptics LRA Back-EMF & OIS VCM | `rtd_*`, `strain_*`, `mixed_*`, `touch_*`, `audio_*`, `dsp_*`, `emc_*`, `haptic_*` | 36 |
-| [`08_Robotics_Autonomous_Driving_and_Control/`](08_Robotics_Autonomous_Driving_and_Control/) | Bounded logger/UART backpressure/fault window, CRC telemetry/stream/timeline, Timer wrap/deadline/command lease, Fixed-point PI/ADC quantization, Discrete PI/Schur screening, Online RLS/excitation/CUSUM, Nhận dạng actuator PRBS/ARX, Sample delay/actuator lag/mất dữ liệu, Điều khiển lực tiếp xúc/BE admittance, Robot Ackermann/Admittance/DOB, Encoder A/B/Z & Sin/Cos, BiSS-C SCD CRC-6, EtherCAT DC, MPC Starship/FSD, Sensor Fusion, Mapping, ISO 26262 ASIL-D, CAN-FD & TSN | `log_*`, `trace_*`, `runtime_*`, `fixed_*`, `loop_*`, `online_*`, `ident_*`, `latency_*`, `contact_*`, `robotics_*`, `encoder_*`, `ethercat_*`, `mpc_*`, `fusion_*`, `grid_*`, `safety_*`, `can_*`, `tsn_*` | 87 |
+| [`08_Robotics_Autonomous_Driving_and_Control/`](08_Robotics_Autonomous_Driving_and_Control/) | NOR journal/power-cut recovery, Bounded logger/UART backpressure/fault window, CRC telemetry/stream/timeline, Timer wrap/deadline/command lease, Fixed-point PI/ADC quantization, Discrete PI/Schur screening, Online RLS/excitation/CUSUM, Nhận dạng actuator PRBS/ARX, Sample delay/actuator lag/mất dữ liệu, Điều khiển lực tiếp xúc/BE admittance, Robot Ackermann/Admittance/DOB, Encoder A/B/Z & Sin/Cos, BiSS-C SCD CRC-6, EtherCAT DC, MPC Starship/FSD, Sensor Fusion, Mapping, ISO 26262 ASIL-D, CAN-FD & TSN | `persist_*`, `log_*`, `trace_*`, `runtime_*`, `fixed_*`, `loop_*`, `online_*`, `ident_*`, `latency_*`, `contact_*`, `robotics_*`, `encoder_*`, `ethercat_*`, `mpc_*`, `fusion_*`, `grid_*`, `safety_*`, `can_*`, `tsn_*` | 91 |
 | [`09_Aerospace_Spacecraft_and_Avionics/`](09_Aerospace_Spacecraft_and_Avionics/) | Điều khiển tư thế vệ tinh CubeSat ADCS, Định vị quán tính 6-DOF INS/ES-EKF, MIL-STD-1553B & ARINC 429, SpaceWire/SpaceFibre, HIL | `adcs_*`, `ins_*`, `avionics_*`, `spacewire_*`, `spacefibre_*`, `hil_*` | 20 |
 | [`10_Hardware_Security_PQC_and_Fault_Tolerance/`](10_Hardware_Security_PQC_and_Fault_Tolerance/) | Mật mã hậu lượng tử PQC FIPS 203 ML-KEM/NTT/DPA, Bảo mật AES-GCM/ECDSA/SHA3 & Máy tính bay chống bức xạ TMR Byzantine | `pqc_*`, `crypto_*`, `tmr_*` | 16 |
 | [`drone_system/`](drone_system/) | Gói phần mềm điều khiển Drone hoàn chỉnh (Module F & Kiem thu Pytest) | `engine.py`, `protocol.py`, `flight_controller_capstone.py` | 7 |
@@ -313,3 +313,21 @@ python -m unittest discover -s tests -v
 Trong 3000 records: **115200 baud** nhận **208**, drop **2792**, queue high-water **16**; **2 Mbaud** nhận đủ **3000**, không drop, high-water **1**. First-expiry acquisition/arrival: slow **103.2/129.7 ms**, fast **102.2/102.3 ms**. Cùng 17-record window nhưng span **25/1.6 ms**. Producer drop count **2792** khác observed sequence gaps **2778** vì receiver không thấy suffix đã mất. [Bộ kiểm thử CG](../tests/test_log_cg.py) bổ sung **21 tests**, tổng **360 tests BQ–CG**.
 
 Servo physical result giữ nguyên giữa hai baud trong simulator. Callback cost chưa đưa vào WCET; chưa UART/DMA/thread thật. Pipeline buffers có bound, nhưng source CE vẫn giữ command history theo số tick. Nguồn: [FreeRTOS queue send](https://www.freertos.org/Documentation/02-Kernel/04-API-references/06-Queues/03-xQueueSend), [Microchip UART](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/ReferenceManuals/60001107H.pdf), [Python bounded deque](https://docs.python.org/3.11/library/collections.html#collections.deque).
+
+## Chuyên đề CH — NOR journal & khôi phục log qua mất nguồn (07/12/2026)
+
+**3 bài nền tảng + 1 capstone**, lưu diagnostic window CG vào flash giả lập sau khi capture hoàn tất:
+
+1. [Bài 298 — NOR flash model](08_Robotics_Autonomous_Driving_and_Control/persist_edge_nor_flash_model.py): program 1->0, sector erase, page boundaries và byte-prefix power-cut injection có latch.
+2. [Bài 299 — Two-slot journal](08_Robotics_Autonomous_Driving_and_Control/persist_edge_two_slot_journal.py): copy-on-write inactive sector, generation/header/CRC32, readback rồi ghi commit marker trên page riêng; scan boot và modular generation ordering.
+3. [Bài 300 — Fault-window codec](08_Robotics_Autonomous_Driving_and_Control/persist_edge_fault_window_codec.py): count + CF frames, validate inner CRC/schema/sequence/cadence; 17 records cần 308 bytes, tối đa 26 records để chừa page marker.
+4. [Bài 301 — Power-cut capstone](08_Robotics_Autonomous_Driving_and_Control/persist_edge_power_cut_capstone.py): CG window lấy từ CE/CF capture, hai baseline snapshots rồi thử mọi cut budget khi ghi snapshot mới.
+
+```bash
+python EE_Mentorship/08_Robotics_Autonomous_Driving_and_Control/persist_edge_power_cut_capstone.py
+python -m unittest discover -s tests -v
+```
+
+Transaction payload **308 bytes**, tổng **836 byte actions** gồm erase/program/marker. Trên **837 cut budgets**, recover **836 bản cũ / 1 bản mới**, không bản partial/mixed; mọi payload phục hồi đều decode thành window hợp lệ. [Bộ kiểm thử CH](../tests/test_persist_ch.py) bổ sung **17 tests**, tổng **377 tests BQ–CH**, gồm dedicated marker page, CRC fallback và generation wrap/ambiguity.
+
+Kết quả chỉ đúng trong mô hình byte-atomic prefix đã khai báo. NOR thật có thể có vùng không đáng tin sau interrupted program/erase; cần recovery theo thiết bị, brownout/ECC/status và kiểm thử hardware. Chưa latency/WCET/endurance; không ghi flash trong PI task. Nguồn: [Infineon NOR semantics](https://community.infineon.com/t5/Knowledge-Base-Articles/NOR-Flash-FAQs/ta-p/255345), [Interrupted-operation recovery](https://community.infineon.com/t5/Knowledge-Base-Articles/Recover-Flash-Devices-when-Power-Failure-or-Reset-Happens-During-a-Program-or/ta-p/248567), [ST two-page EEPROM emulation concept](https://www.st.com/resource/en/application_note/an4894-how-to-use-eeprom-emulation-on-stm32-mcus-stmicroelectronics.pdf).
