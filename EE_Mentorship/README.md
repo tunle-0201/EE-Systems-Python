@@ -1,6 +1,6 @@
 # 📁 EE Mentorship — Danh Mục Phân Loại 10 Thư Mục Chuyên Ngành
 
-Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 305`, **313 bài học & 78 chuyên đề**): xem [MISSING_LESSONS_ROADMAP.md](MISSING_LESSONS_ROADMAP.md).
+Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 309`, **317 bài học & 79 chuyên đề**): xem [MISSING_LESSONS_ROADMAP.md](MISSING_LESSONS_ROADMAP.md).
 
 | Thư mục | Phạm vi Kỹ thuật (Engineering Domain) | Các phân hệ tiêu biểu (Prefixes) | Số file |
 | :--- | :--- | :--- | :---: |
@@ -11,7 +11,7 @@ Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 305`, **313 bài
 | [`05_RF_Wireless_Radar_and_Satellite_Comms/`](05_RF_Wireless_Radar_and_Satellite_Comms/) | Viễn thông vô tuyến SDR/Smith/TDR/SAR, RF PA CFR/DPD/Envelope Tracking, UWB IEEE 802.15.4z, GNSS L1/L5 & RTK Centimet, Radar & Satcom | `rf_*`, `rfpa_*`, `uwb_*`, `gnss_*`, `radar_*`, `track_*`, `satcom_*` | 36 |
 | [`06_Optical_Photonics_LiDAR_and_Camera_ISP/`](06_Optical_Photonics_LiDAR_and_Camera_ISP/) | Silicon Photonics MZM/MRR/CPO, Quang không gian Starlink FSO, LiDAR OPA/FMCW/SPAD, Cảm biến CMOS 4T-PPD & ISP 5-Line, MIPI CSI-2 | `siph_*`, `fso_*`, `optics_*`, `lidar_*`, `isp_*`, `mipi_*` | 28 |
 | [`07_Mixed_Signal_Audio_and_Precision_Actuators/`](07_Mixed_Signal_Audio_and_Precision_Actuators/) | Pt100/RTD 3-wire & tự nung, Strain Gauge/Load Cell, ADC ratiometric & hiệu chuẩn nhiệt, ADC/DAC Tín hiệu hỗn hợp, Cảm ứng điện dung PCAP I/Q & Water Rejection, Âm thanh I2S/PDM-CIC/Beamforming, DSP FIR/FFT/ANC, EMC, Haptics LRA Back-EMF & OIS VCM | `rtd_*`, `strain_*`, `mixed_*`, `touch_*`, `audio_*`, `dsp_*`, `emc_*`, `haptic_*` | 36 |
-| [`08_Robotics_Autonomous_Driving_and_Control/`](08_Robotics_Autonomous_Driving_and_Control/) | Hold-up energy/power-good/last-gasp commit, NOR journal/power-cut recovery, Bounded logger/UART backpressure/fault window, CRC telemetry/stream/timeline, Timer wrap/deadline/command lease, Fixed-point PI/ADC quantization, Discrete PI/Schur screening, Online RLS/excitation/CUSUM, Nhận dạng actuator PRBS/ARX, Sample delay/actuator lag/mất dữ liệu, Điều khiển lực tiếp xúc/BE admittance, Robot Ackermann/Admittance/DOB, Encoder A/B/Z & Sin/Cos, BiSS-C SCD CRC-6, EtherCAT DC, MPC Starship/FSD, Sensor Fusion, Mapping, ISO 26262 ASIL-D, CAN-FD & TSN | `hold_*`, `persist_*`, `log_*`, `trace_*`, `runtime_*`, `fixed_*`, `loop_*`, `online_*`, `ident_*`, `latency_*`, `contact_*`, `robotics_*`, `encoder_*`, `ethercat_*`, `mpc_*`, `fusion_*`, `grid_*`, `safety_*`, `can_*`, `tsn_*` | 95 |
+| [`08_Robotics_Autonomous_Driving_and_Control/`](08_Robotics_Autonomous_Driving_and_Control/) | ESR hold-up/corner screening, Hold-up energy/power-good/last-gasp commit, NOR journal/power-cut recovery, Bounded logger/UART backpressure/fault window, CRC telemetry/stream/timeline, Timer wrap/deadline/command lease, Fixed-point PI/ADC quantization, Discrete PI/Schur screening, Online RLS/excitation/CUSUM, Nhận dạng actuator PRBS/ARX, Sample delay/actuator lag/mất dữ liệu, Điều khiển lực tiếp xúc/BE admittance, Robot Ackermann/Admittance/DOB, Encoder A/B/Z & Sin/Cos, BiSS-C SCD CRC-6, EtherCAT DC, MPC Starship/FSD, Sensor Fusion, Mapping, ISO 26262 ASIL-D, CAN-FD & TSN | `esr_*`, `hold_*`, `persist_*`, `log_*`, `trace_*`, `runtime_*`, `fixed_*`, `loop_*`, `online_*`, `ident_*`, `latency_*`, `contact_*`, `robotics_*`, `encoder_*`, `ethercat_*`, `mpc_*`, `fusion_*`, `grid_*`, `safety_*`, `can_*`, `tsn_*` | 99 |
 | [`09_Aerospace_Spacecraft_and_Avionics/`](09_Aerospace_Spacecraft_and_Avionics/) | Điều khiển tư thế vệ tinh CubeSat ADCS, Định vị quán tính 6-DOF INS/ES-EKF, MIL-STD-1553B & ARINC 429, SpaceWire/SpaceFibre, HIL | `adcs_*`, `ins_*`, `avionics_*`, `spacewire_*`, `spacefibre_*`, `hil_*` | 20 |
 | [`10_Hardware_Security_PQC_and_Fault_Tolerance/`](10_Hardware_Security_PQC_and_Fault_Tolerance/) | Mật mã hậu lượng tử PQC FIPS 203 ML-KEM/NTT/DPA, Bảo mật AES-GCM/ECDSA/SHA3 & Máy tính bay chống bức xạ TMR Byzantine | `pqc_*`, `crypto_*`, `tmr_*` | 16 |
 | [`drone_system/`](drone_system/) | Gói phần mềm điều khiển Drone hoàn chỉnh (Module F & Kiem thu Pytest) | `engine.py`, `protocol.py`, `flight_controller_capstone.py` | 7 |
@@ -349,3 +349,21 @@ python -m unittest discover -s tests -v
 Với payload 308 bytes, timing ví dụ erase **25 ms**, page/marker **0.4 ms**, reserve **2 ms**: budget **35.8 ms**, required **21.8778 mJ** đã gồm margin 1.1 và eta 0.9. C nominal 10/20 mF, tolerance 20% cho available **14.4/28.8 mJ**. Ungated 10 mF brownout tại **32.425 ms** và recover generation 0; gated 10 mF skip, không erase/program; gated 20 mF commit generation 1 trong **33.8 ms**, rail cuối **3.002036 V**. [Bộ kiểm thử CI](../tests/test_hold_ci.py) bổ sung **19 tests**, tổng **396 tests BQ–CI**.
 
 Đây là ideal-capacitor và byte-prefix NOR simulation với timing được cấu hình, chưa hardware hold-up assurance/WCET. Chưa ESR/aging/dropout, voltage measurement error hay interrupted-page physics; không ghi flash trong PI task. Nguồn: [TI capacitor energy sizing](https://www.ti.com/lit/ta/ssztbp1/ssztbp1.pdf), [ADI supervisor hysteresis/glitch handling](https://www.analog.com/en/resources/analog-dialogue/articles/voltage-supervisors-address-power-supply-noise-and-glitches.html).
+
+## Chuyên đề CJ — ESR hold-up & kiểm tra các tổ hợp tham số (10/12/2026)
+
+**3 bài nền tảng + 1 capstone**, mở rộng mô hình tụ lý tưởng CI với tổn hao và sụt áp ESR:
+
+1. [Bài 306 — Constant-power operating point](08_Robotics_Autonomous_Driving_and_Control/esr_edge_constant_power_operating_point.py): giải current/terminal voltage qua ESR, dùng nhánh dòng thấp và công thức tránh cancellation; reject static fold.
+2. [Bài 307 — Discharge energy observer](08_Robotics_Autonomous_Driving_and_Control/esr_edge_discharge_energy_observer.py): RK4 đồng thời capacitor voltage và ESR heat; kiểm tra cap energy = load + ESR + remaining.
+3. [Bài 308 — Conservative ESR budget](08_Robotics_Autonomous_Driving_and_Control/esr_edge_conservative_commit_budget.py): nâng capacitor cutoff để giữ terminal floor và chặn trên ESR loss khi lập ngân sách năng lượng.
+4. [Bài 309 — Hold-up corner capstone](08_Robotics_Autonomous_Driving_and_Control/esr_edge_hold_up_corner_capstone.py): 48 tổ hợp C/V/ESR/P/eta cho mỗi ví dụ C20/40mF, dùng planned duration 35.8ms của CI và timestep 50us.
+
+```bash
+python EE_Mentorship/08_Robotics_Autonomous_Driving_and_Control/esr_edge_hold_up_corner_capstone.py
+python -m unittest discover -s tests -v
+```
+
+Ví dụ nominal **20 mF**: ideal gate chấp nhận nhưng ESR gate từ chối, chỉ **38/48** cases giữ terminal >=2.7V trong suốt duration. Ví dụ **40 mF**: ESR gate chấp nhận, **48/48** cases vượt qua, terminal thấp nhất **2.758365 V**. Max absolute energy residual hai nhóm khoảng **1.04e-15 J**. [Bộ kiểm thử CJ](../tests/test_esr_cj.py) bổ sung **18 tests**, tổng **414 tests BQ–CJ**.
+
+Finite-grid và sufficient bound chỉ áp dụng declared constant-ESR/P model; không là khuyến nghị mua tụ hoặc chứng nhận converter/hardware. Chưa ESR spectrum/temperature, current limit, loop dynamics hay real flash timing. Nguồn: [ADI ESR/constant-power ride-through](https://www.analog.com/en/resources/technical-articles/replace-batteries-in-power-ride-through-applications-with-robust-supercaps.html), [Eaton supercapacitor application guide](https://www.eaton.com/us/en-us/products/electronic-components/topics/supercapacitor-applications-guide.html).
