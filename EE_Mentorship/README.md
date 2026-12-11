@@ -1,6 +1,6 @@
 # 📁 EE Mentorship — Danh Mục Phân Loại 10 Thư Mục Chuyên Ngành
 
-Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 309`, **317 bài học & 79 chuyên đề**): xem [MISSING_LESSONS_ROADMAP.md](MISSING_LESSONS_ROADMAP.md).
+Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 313`, **321 bài học & 80 chuyên đề**): xem [MISSING_LESSONS_ROADMAP.md](MISSING_LESSONS_ROADMAP.md).
 
 | Thư mục | Phạm vi Kỹ thuật (Engineering Domain) | Các phân hệ tiêu biểu (Prefixes) | Số file |
 | :--- | :--- | :--- | :---: |
@@ -11,7 +11,7 @@ Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 309`, **317 bài
 | [`05_RF_Wireless_Radar_and_Satellite_Comms/`](05_RF_Wireless_Radar_and_Satellite_Comms/) | Viễn thông vô tuyến SDR/Smith/TDR/SAR, RF PA CFR/DPD/Envelope Tracking, UWB IEEE 802.15.4z, GNSS L1/L5 & RTK Centimet, Radar & Satcom | `rf_*`, `rfpa_*`, `uwb_*`, `gnss_*`, `radar_*`, `track_*`, `satcom_*` | 36 |
 | [`06_Optical_Photonics_LiDAR_and_Camera_ISP/`](06_Optical_Photonics_LiDAR_and_Camera_ISP/) | Silicon Photonics MZM/MRR/CPO, Quang không gian Starlink FSO, LiDAR OPA/FMCW/SPAD, Cảm biến CMOS 4T-PPD & ISP 5-Line, MIPI CSI-2 | `siph_*`, `fso_*`, `optics_*`, `lidar_*`, `isp_*`, `mipi_*` | 28 |
 | [`07_Mixed_Signal_Audio_and_Precision_Actuators/`](07_Mixed_Signal_Audio_and_Precision_Actuators/) | Pt100/RTD 3-wire & tự nung, Strain Gauge/Load Cell, ADC ratiometric & hiệu chuẩn nhiệt, ADC/DAC Tín hiệu hỗn hợp, Cảm ứng điện dung PCAP I/Q & Water Rejection, Âm thanh I2S/PDM-CIC/Beamforming, DSP FIR/FFT/ANC, EMC, Haptics LRA Back-EMF & OIS VCM | `rtd_*`, `strain_*`, `mixed_*`, `touch_*`, `audio_*`, `dsp_*`, `emc_*`, `haptic_*` | 36 |
-| [`08_Robotics_Autonomous_Driving_and_Control/`](08_Robotics_Autonomous_Driving_and_Control/) | ESR hold-up/corner screening, Hold-up energy/power-good/last-gasp commit, NOR journal/power-cut recovery, Bounded logger/UART backpressure/fault window, CRC telemetry/stream/timeline, Timer wrap/deadline/command lease, Fixed-point PI/ADC quantization, Discrete PI/Schur screening, Online RLS/excitation/CUSUM, Nhận dạng actuator PRBS/ARX, Sample delay/actuator lag/mất dữ liệu, Điều khiển lực tiếp xúc/BE admittance, Robot Ackermann/Admittance/DOB, Encoder A/B/Z & Sin/Cos, BiSS-C SCD CRC-6, EtherCAT DC, MPC Starship/FSD, Sensor Fusion, Mapping, ISO 26262 ASIL-D, CAN-FD & TSN | `esr_*`, `hold_*`, `persist_*`, `log_*`, `trace_*`, `runtime_*`, `fixed_*`, `loop_*`, `online_*`, `ident_*`, `latency_*`, `contact_*`, `robotics_*`, `encoder_*`, `ethercat_*`, `mpc_*`, `fusion_*`, `grid_*`, `safety_*`, `can_*`, `tsn_*` | 99 |
+| [`08_Robotics_Autonomous_Driving_and_Control/`](08_Robotics_Autonomous_Driving_and_Control/) | Pulse C/ESR identification/health bounds, ESR hold-up/corner screening, Hold-up energy/power-good/last-gasp commit, NOR journal/power-cut recovery, Bounded logger/UART backpressure/fault window, CRC telemetry/stream/timeline, Timer wrap/deadline/command lease, Fixed-point PI/ADC quantization, Discrete PI/Schur screening, Online RLS/excitation/CUSUM, Nhận dạng actuator PRBS/ARX, Sample delay/actuator lag/mất dữ liệu, Điều khiển lực tiếp xúc/BE admittance, Robot Ackermann/Admittance/DOB, Encoder A/B/Z & Sin/Cos, BiSS-C SCD CRC-6, EtherCAT DC, MPC Starship/FSD, Sensor Fusion, Mapping, ISO 26262 ASIL-D, CAN-FD & TSN | `pulse_*`, `esr_*`, `hold_*`, `persist_*`, `log_*`, `trace_*`, `runtime_*`, `fixed_*`, `loop_*`, `online_*`, `ident_*`, `latency_*`, `contact_*`, `robotics_*`, `encoder_*`, `ethercat_*`, `mpc_*`, `fusion_*`, `grid_*`, `safety_*`, `can_*`, `tsn_*` | 103 |
 | [`09_Aerospace_Spacecraft_and_Avionics/`](09_Aerospace_Spacecraft_and_Avionics/) | Điều khiển tư thế vệ tinh CubeSat ADCS, Định vị quán tính 6-DOF INS/ES-EKF, MIL-STD-1553B & ARINC 429, SpaceWire/SpaceFibre, HIL | `adcs_*`, `ins_*`, `avionics_*`, `spacewire_*`, `spacefibre_*`, `hil_*` | 20 |
 | [`10_Hardware_Security_PQC_and_Fault_Tolerance/`](10_Hardware_Security_PQC_and_Fault_Tolerance/) | Mật mã hậu lượng tử PQC FIPS 203 ML-KEM/NTT/DPA, Bảo mật AES-GCM/ECDSA/SHA3 & Máy tính bay chống bức xạ TMR Byzantine | `pqc_*`, `crypto_*`, `tmr_*` | 16 |
 | [`drone_system/`](drone_system/) | Gói phần mềm điều khiển Drone hoàn chỉnh (Module F & Kiem thu Pytest) | `engine.py`, `protocol.py`, `flight_controller_capstone.py` | 7 |
@@ -367,3 +367,21 @@ python -m unittest discover -s tests -v
 Ví dụ nominal **20 mF**: ideal gate chấp nhận nhưng ESR gate từ chối, chỉ **38/48** cases giữ terminal >=2.7V trong suốt duration. Ví dụ **40 mF**: ESR gate chấp nhận, **48/48** cases vượt qua, terminal thấp nhất **2.758365 V**. Max absolute energy residual hai nhóm khoảng **1.04e-15 J**. [Bộ kiểm thử CJ](../tests/test_esr_cj.py) bổ sung **18 tests**, tổng **414 tests BQ–CJ**.
 
 Finite-grid và sufficient bound chỉ áp dụng declared constant-ESR/P model; không là khuyến nghị mua tụ hoặc chứng nhận converter/hardware. Chưa ESR spectrum/temperature, current limit, loop dynamics hay real flash timing. Nguồn: [ADI ESR/constant-power ride-through](https://www.analog.com/en/resources/technical-articles/replace-batteries-in-power-ride-through-applications-with-robust-supercaps.html), [Eaton supercapacitor application guide](https://www.eaton.com/us/en-us/products/electronic-components/topics/supercapacitor-applications-guide.html).
+
+## Chuyên đề CK — Đo C/ESR bằng xung dòng & khoảng sai số thiết bị (11/12/2026)
+
+**3 bài nền tảng + 1 capstone**, từ giá trị C/ESR giả định sang nhận dạng trên dữ liệu phép đo mô phỏng:
+
+1. [Bài 310 — Capacitor pulse measurement](08_Robotics_Autonomous_Driving_and_Control/pulse_edge_capacitor_measurement.py): step ESR, constant-current droop, ADC16-bit/4.096V, bounded noise và common offset.
+2. [Bài 311 — Centered C/ESR fit](08_Robotics_Autonomous_Driving_and_Control/pulse_edge_capacitance_esr_fit.py): line slope/intercept, extrapolate về t=0 để tránh gán capacitor droop thành ESR; current calibration bias vẫn còn.
+3. [Bài 312 — Bounded health gate](08_Robotics_Autonomous_Driving_and_Control/pulse_edge_bounded_health_gate.py): C/ESR intervals từ endpoint voltage/current error bounds; phân biệt PASS, FAIL và UNCERTAIN.
+4. [Bài 313 — Capacitor health capstone](08_Robotics_Autonomous_Driving_and_Control/pulse_edge_capacitor_health_capstone.py): bốn synthetic components và nối C_low/R_high vào conservative hold-up screen CJ.
+
+```bash
+python EE_Mentorship/08_Robotics_Autonomous_Driving_and_Control/pulse_edge_capacitor_health_capstone.py
+python -m unittest discover -s tests -v
+```
+
+Healthy C40mF/R0.5ohm cho estimate **40.173261 mF / 0.498163 ohm**, bounds C **39.696697..40.718439 mF**, R **0.491273..0.506637 ohm**. Kết quả healthy/low-C/high-ESR/boundary: **PASS/FAIL/FAIL/UNCERTAIN**; chỉ healthy được phép yêu cầu commit sau CJ energy check. Near-threshold point estimate có vẻ đạt nhưng interval vẫn cắt ngưỡng nên không auto-pass. [Bộ kiểm thử CK](../tests/test_pulse_ck.py) bổ sung **17 tests**, tổng **431 tests BQ–CK**, gồm known-line fixture và truth coverage trên 72 instrument fixtures.
+
+Đây là offline synthetic identification với ideal linear model, exact time và deterministic instrument bounds. Chưa current-source settling/compliance dynamics, ADC gain/offset drift, dielectric absorption hoặc hardware qualification; policy C_min32mF/R_max1ohm là ví dụ. Nguồn: [TI pulse measurement concepts](https://www.ti.com/lit/an/sdaa084/sdaa084.pdf).
