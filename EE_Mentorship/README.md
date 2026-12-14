@@ -1,6 +1,6 @@
 # 📁 EE Mentorship — Danh Mục Phân Loại 10 Thư Mục Chuyên Ngành
 
-Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 317`, **325 bài học & 81 chuyên đề**): xem [MISSING_LESSONS_ROADMAP.md](MISSING_LESSONS_ROADMAP.md).
+Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 321`, **329 bài học & 82 chuyên đề**): xem [MISSING_LESSONS_ROADMAP.md](MISSING_LESSONS_ROADMAP.md).
 
 | Thư mục | Phạm vi Kỹ thuật (Engineering Domain) | Các phân hệ tiêu biểu (Prefixes) | Số file |
 | :--- | :--- | :--- | :---: |
@@ -11,7 +11,7 @@ Tài liệu lộ trình chi tiết từng bài (`Bài 1 -> Bài 317`, **325 bài
 | [`05_RF_Wireless_Radar_and_Satellite_Comms/`](05_RF_Wireless_Radar_and_Satellite_Comms/) | Viễn thông vô tuyến SDR/Smith/TDR/SAR, RF PA CFR/DPD/Envelope Tracking, UWB IEEE 802.15.4z, GNSS L1/L5 & RTK Centimet, Radar & Satcom | `rf_*`, `rfpa_*`, `uwb_*`, `gnss_*`, `radar_*`, `track_*`, `satcom_*` | 36 |
 | [`06_Optical_Photonics_LiDAR_and_Camera_ISP/`](06_Optical_Photonics_LiDAR_and_Camera_ISP/) | Silicon Photonics MZM/MRR/CPO, Quang không gian Starlink FSO, LiDAR OPA/FMCW/SPAD, Cảm biến CMOS 4T-PPD & ISP 5-Line, MIPI CSI-2 | `siph_*`, `fso_*`, `optics_*`, `lidar_*`, `isp_*`, `mipi_*` | 28 |
 | [`07_Mixed_Signal_Audio_and_Precision_Actuators/`](07_Mixed_Signal_Audio_and_Precision_Actuators/) | Pt100/RTD 3-wire & tự nung, Strain Gauge/Load Cell, ADC ratiometric & hiệu chuẩn nhiệt, ADC/DAC Tín hiệu hỗn hợp, Cảm ứng điện dung PCAP I/Q & Water Rejection, Âm thanh I2S/PDM-CIC/Beamforming, DSP FIR/FFT/ANC, EMC, Haptics LRA Back-EMF & OIS VCM | `rtd_*`, `strain_*`, `mixed_*`, `touch_*`, `audio_*`, `dsp_*`, `emc_*`, `haptic_*` | 36 |
-| [`08_Robotics_Autonomous_Driving_and_Control/`](08_Robotics_Autonomous_Driving_and_Control/) | AFE ramp settling/calibrated ESR, Pulse C/ESR identification/health bounds, ESR hold-up/corner screening, Hold-up energy/power-good/last-gasp commit, NOR journal/power-cut recovery, Bounded logger/UART backpressure/fault window, CRC telemetry/stream/timeline, Timer wrap/deadline/command lease, Fixed-point PI/ADC quantization, Discrete PI/Schur screening, Online RLS/excitation/CUSUM, Nhận dạng actuator PRBS/ARX, Sample delay/actuator lag/mất dữ liệu, Điều khiển lực tiếp xúc/BE admittance, Robot Ackermann/Admittance/DOB, Encoder A/B/Z & Sin/Cos, BiSS-C SCD CRC-6, EtherCAT DC, MPC Starship/FSD, Sensor Fusion, Mapping, ISO 26262 ASIL-D, CAN-FD & TSN | `afe_*`, `pulse_*`, `esr_*`, `hold_*`, `persist_*`, `log_*`, `trace_*`, `runtime_*`, `fixed_*`, `loop_*`, `online_*`, `ident_*`, `latency_*`, `contact_*`, `robotics_*`, `encoder_*`, `ethercat_*`, `mpc_*`, `fusion_*`, `grid_*`, `safety_*`, `can_*`, `tsn_*` | 107 |
+| [`08_Robotics_Autonomous_Driving_and_Control/`](08_Robotics_Autonomous_Driving_and_Control/) | Step tau calibration/model check, AFE ramp settling/calibrated ESR, Pulse C/ESR identification/health bounds, ESR hold-up/corner screening, Hold-up energy/power-good/last-gasp commit, NOR journal/power-cut recovery, Bounded logger/UART backpressure/fault window, CRC telemetry/stream/timeline, Timer wrap/deadline/command lease, Fixed-point PI/ADC quantization, Discrete PI/Schur screening, Online RLS/excitation/CUSUM, Nhận dạng actuator PRBS/ARX, Sample delay/actuator lag/mất dữ liệu, Điều khiển lực tiếp xúc/BE admittance, Robot Ackermann/Admittance/DOB, Encoder A/B/Z & Sin/Cos, BiSS-C SCD CRC-6, EtherCAT DC, MPC Starship/FSD, Sensor Fusion, Mapping, ISO 26262 ASIL-D, CAN-FD & TSN | `cal_*`, `afe_*`, `pulse_*`, `esr_*`, `hold_*`, `persist_*`, `log_*`, `trace_*`, `runtime_*`, `fixed_*`, `loop_*`, `online_*`, `ident_*`, `latency_*`, `contact_*`, `robotics_*`, `encoder_*`, `ethercat_*`, `mpc_*`, `fusion_*`, `grid_*`, `safety_*`, `can_*`, `tsn_*` | 111 |
 | [`09_Aerospace_Spacecraft_and_Avionics/`](09_Aerospace_Spacecraft_and_Avionics/) | Điều khiển tư thế vệ tinh CubeSat ADCS, Định vị quán tính 6-DOF INS/ES-EKF, MIL-STD-1553B & ARINC 429, SpaceWire/SpaceFibre, HIL | `adcs_*`, `ins_*`, `avionics_*`, `spacewire_*`, `spacefibre_*`, `hil_*` | 20 |
 | [`10_Hardware_Security_PQC_and_Fault_Tolerance/`](10_Hardware_Security_PQC_and_Fault_Tolerance/) | Mật mã hậu lượng tử PQC FIPS 203 ML-KEM/NTT/DPA, Bảo mật AES-GCM/ECDSA/SHA3 & Máy tính bay chống bức xạ TMR Byzantine | `pqc_*`, `crypto_*`, `tmr_*` | 16 |
 | [`drone_system/`](drone_system/) | Gói phần mềm điều khiển Drone hoàn chỉnh (Module F & Kiem thu Pytest) | `engine.py`, `protocol.py`, `flight_controller_capstone.py` | 7 |
@@ -403,3 +403,21 @@ python -m unittest discover -s tests -v
 Tau thật 3ms, independent calibration **2.8..3.2ms**, giữ **75 samples từ 26..100ms**. Mẫu thật R=**1.04ohm** cho raw ESR **0.960964ohm** (point-only pass), corrected **1.035650ohm**, interval **1.016533..1.056831ohm**, nên **FAIL**. Bốn outcomes: **PASS/FAIL/UNCERTAIN/FAIL**. [Bộ kiểm thử CL](../tests/test_afe_cl.py) bổ sung **16 tests**, tổng **447 tests BQ–CL**, gồm exact step/ramp, subdivision identity và truth coverage trên 48 tau/current/noise fixtures.
 
 Bounds phụ thuộc prior C>=20mF/R<=2ohm, tau calibration độc lập, initial frontend settled và one-pole linear model. Đây là software measurement study; chưa extra poles/SAR kickback/timestamp uncertainty hay hardware qualification. Nguồn: [ADI frontend/RC settling](https://www.analog.com/en/resources/analog-dialogue/articles/front-end-amp-and-rc-filter-design.html), [ADI precision-ADC filter considerations](https://www.analog.com/en/resources/analog-dialogue/articles/practical-filter-design-precision-adcs.html).
+
+## Chuyên đề CM — Hiệu chuẩn step, tau bounds & kiểm tra mô hình (13/12/2026)
+
+**3 bài nền tảng + 1 capstone**, đo tau bằng dữ liệu step độc lập trước khi dùng CL để đánh giá C/ESR:
+
+1. [Bài 318 — Step response capture](08_Robotics_Autonomous_Driving_and_Control/cal_edge_step_response_capture.py): step3.3->3.0V, pre/final settled levels riêng, 15 transient samples và bounded ADC error.
+2. [Bài 319 — Log-decay fit](08_Robotics_Autonomous_Driving_and_Control/cal_edge_log_decay_fit.py): centered log-linear point estimate, chỉ dùng decay samples đủ lớn so với noise floor.
+3. [Bài 320 — Tau feasibility bounds](08_Robotics_Autonomous_Driving_and_Control/cal_edge_tau_feasibility_bounds.py): interval từ normalized decay ratios, giao constraints của mọi sample và reject khi không có tau chung.
+4. [Bài 321 — Calibrated sensor capstone](08_Robotics_Autonomous_Driving_and_Control/cal_edge_calibrated_sensor_capstone.py): đưa interval/midpoint tau đo được vào CL; giữ calibration và capacitor pulse là hai acquisition riêng.
+
+```bash
+python EE_Mentorship/08_Robotics_Autonomous_Driving_and_Control/cal_edge_calibrated_sensor_capstone.py
+python -m unittest discover -s tests -v
+```
+
+Sensor3ms cho interval **2.992723..3.009962ms**, healthy ESR corrected **0.497814ohm**, **PASS**. Sensor4.2ms cho **4.189770..4.212838ms**, capacitorR1.04 corrected **1.035621ohm**, **FAIL**. Mixture fast3ms/slow12ms20% bị **CALIBRATION_REJECTED** trước health evaluation. Point log-fit chỉ là diagnostic; nó không được ghi đè interval/model check. [Bộ kiểm thử CM](../tests/test_cal_cm.py) bổ sung **16 tests**, tổng **463 tests BQ–CM**, gồm truth coverage trên36 tau/noise fixtures.
+
+Nonempty tau intersection chỉ là điều kiện tương thích cần thiết, chưa chứng minh model một pole đúng; correlations được bỏ qua theo hướng nới bounds. Exact-time/error-bound/stable-session assumptions vẫn bắt buộc. Chưa physical calibration stimulus hay hardware traceability. Nguồn: [ADI single-pole settling](https://www.analog.com/en/resources/design-notes/settling-time-calculator-tutorial.html), [ADI frontend RC model](https://www.analog.com/en/resources/analog-dialogue/articles/front-end-amp-and-rc-filter-design.html).
