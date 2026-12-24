@@ -53,6 +53,12 @@ class BoundedDispatcher:
         self._owner.cancel(handle)
         self._owner.retire(handle)
 
+    def running_ticket(self, handle):
+        """Read-only view for an adapter's final pre-acquisition check."""
+        if self._owner.state(handle) != 'RUNNING':
+            raise ValueError("Request is not running")
+        return self._owner.ticket(handle)
+
     def start_next(self, now_s):
         if not math.isfinite(now_s) or not 0 <= now_s <= 1e9:
             raise ValueError("Finite monotonic dequeue time required")
